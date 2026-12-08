@@ -2,16 +2,239 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Documentário TCABR · Plasma e fusão</title>
-<!-- DESTINO DO QR DO BANNER: troque só a linha abaixo quando o documentário estiver no ar -->
-<meta http-equiv="refresh" content="0; url=https://www.youtube.com/@AdrianoPiresdeSadoPatrocinio">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<style>body{font-family:sans-serif;background:#0b1b2b;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;text-align:center}a{color:#f2b705}</style>
+<title>A energia das estrelas · Documentário sobre o tokamak TCABR</title>
+<meta name="description" content="Documentário da equipe 05A (Processos Criativos em Ciências, IFUSP) sobre plasma, fusão nuclear e o tokamak TCABR, o maior da América Latina.">
+<meta property="og:title" content="A energia das estrelas · Documentário sobre o tokamak TCABR">
+<meta property="og:description" content="Plasma, fusão nuclear e o tokamak do Instituto de Física da USP, em linguagem simples.">
+<meta property="og:image" content="https://k0ki.github.io/tcabr-documentario/img/tcabr.jpg">
+<link rel="icon" href="img/tcabr_logo.png">
+<style>
+  :root{
+    --fundo:#0b1b2b; --fundo2:#102339; --cartao:#14304a; --amarelo:#f2b705; --branco:#ffffff;
+    --cinza:#b8c2cc; --cinza2:#7f8c99; --vermelho:#ff0033; --largura:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--branco);font-family:Lato,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.6;font-size:18px}
+  a{color:var(--amarelo)}
+  header,main,footer{max-width:var(--largura);margin:0 auto;padding:0 20px}
+  /* faixa "você sabia" */
+  .faixa{background:var(--amarelo);color:var(--fundo);font-weight:700;text-align:center;padding:10px 16px;font-size:.95rem}
+  .faixa small{display:block;font-weight:400;font-size:.8rem;opacity:.85}
+  header{padding-top:40px;padding-bottom:10px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  header h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0;color:var(--amarelo);font-weight:900}
+  header p.sub{margin:8px 0 0;color:var(--cinza);font-size:1.1rem}
+  header img{width:110px;height:auto;background:#fff;border-radius:12px;padding:6px}
+  /* vídeo */
+  .video{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin:26px 0 10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  .video img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.9)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video .capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;text-decoration:none;color:#fff}
+  .video .play{width:84px;height:58px;background:var(--vermelho);border-radius:16px;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+  .video .play::after{content:"";border-style:solid;border-width:14px 0 14px 24px;border-color:transparent transparent transparent #fff;margin-left:5px}
+  .video .embreve{font-size:clamp(1.6rem,5vw,2.6rem);font-weight:900;letter-spacing:.06em;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+  .video .aviso{font-size:.95rem;color:var(--cinza);max-width:520px}
+  .video .barra{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25)}
+  .video .barra i{display:block;width:22%;height:100%;background:var(--vermelho)}
+  .canal{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--cinza);font-size:.95rem;margin-bottom:30px}
+  .botao{display:inline-block;background:var(--amarelo);color:var(--fundo);font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+  .botao:hover{filter:brightness(1.08)}
+  /* texto */
+  section{margin:34px 0}
+  h2{color:var(--amarelo);font-size:1.7rem;margin:0 0 10px;font-weight:900}
+  p{margin:0 0 14px}
+  .lead{font-size:1.2rem;color:var(--cinza)}
+  /* termos destacados */
+  .termo{background:none;border:0;padding:0 2px;margin:0;font:inherit;color:var(--amarelo);border-bottom:2px dotted var(--amarelo);cursor:pointer;border-radius:2px}
+  .termo:hover,.termo:focus-visible{background:rgba(242,183,5,.15);outline:none}
+  .termo[aria-expanded="true"]{background:var(--amarelo);color:var(--fundo);border-bottom-color:transparent}
+  .cartao{display:none;background:var(--cartao);border-left:6px solid var(--amarelo);border-radius:10px;padding:16px 18px;margin:6px 0 18px;animation:sobe .25s ease-out}
+  .cartao.aberto{display:block}
+  .cartao h3{margin:0 0 6px;font-size:1.05rem;color:var(--amarelo)}
+  .cartao p:last-child{margin-bottom:0}
+  .cartao .fechar{float:right;background:none;border:0;color:var(--cinza);font-size:1.3rem;cursor:pointer;line-height:1;margin:-4px -6px 0 10px}
+  @keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .dica{color:var(--cinza2);font-size:.9rem}
+  /* grade de cartões fixos */
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
+  .grade article{background:var(--fundo2);border-radius:12px;padding:16px 18px}
+  .grade h3{margin:0 0 6px;color:var(--amarelo);font-size:1.05rem}
+  .grade p{margin:0;color:var(--cinza);font-size:.98rem}
+  figure{margin:16px 0}
+  figcaption{color:var(--cinza2);font-size:.9rem;font-style:italic}
+  figure img{width:100%;border-radius:12px}
+  /* glossário */
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+  dt{color:var(--amarelo);font-weight:700}
+  dd{margin:0;color:var(--cinza)}
+  @media (max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+  footer{border-top:1px solid #1f3a55;margin-top:40px;padding:24px 20px 50px;color:var(--cinza2);font-size:.9rem}
+  footer a{color:var(--cinza)}
+</style>
 </head>
 <body>
-<p>Redirecionando para o documentário sobre o tokamak TCABR…<br>
-Se não abrir, <a href="https://www.youtube.com/@AdrianoPiresdeSadoPatrocinio">clique aqui</a>.</p>
-<script>location.replace("https://www.youtube.com/@AdrianoPiresdeSadoPatrocinio");</script>
+
+<div class="faixa">VOCÊ SABIA? Mais de 99 % da matéria visível do universo é plasma: o Sol, as estrelas, as nebulosas.
+  <small>Fonte: F. F. Chen, <em>Introduction to Plasma Physics and Controlled Fusion</em>, cap. 1</small></div>
+
+<header>
+  <div>
+    <h1>A energia das estrelas</h1>
+    <p class="sub">Plasma, fusão nuclear e o tokamak do Instituto de Física da USP</p>
+  </div>
+  <img src="img/tcabr_logo.png" alt="Logotipo do TCABR">
+</header>
+
+<main>
+  <!-- ======= VÍDEO =======
+       Quando o documentário estiver no YouTube, coloque o ID do vídeo em VIDEO_ID (lá embaixo, no script).
+       O ID é a parte depois de "v=" no endereço: https://www.youtube.com/watch?v=XXXXXXXXXXX  -->
+  <div class="video" id="video">
+    <img src="img/tcabr.jpg" alt="O tokamak TCABR visto de frente, no laboratório do IFUSP">
+    <a class="capa" id="capa" href="https://www.youtube.com/@AdrianoPiresdeSadoPatrocinio" target="_blank" rel="noopener">
+      <span class="play" aria-hidden="true"></span>
+      <span class="embreve">EM BREVE</span>
+      <span class="aviso">O documentário está em produção. Enquanto isso, acompanhe o canal no YouTube: ele vai aparecer aqui mesmo quando estiver no ar.</span>
+    </a>
+    <div class="barra" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="canal">
+    <span>Documentário da equipe 05A · Processos Criativos em Ciências · IFUSP · Mostra PCC, dezembro de 2026</span>
+    <a class="botao" href="https://www.youtube.com/@AdrianoPiresdeSadoPatrocinio" target="_blank" rel="noopener">Ir ao canal no YouTube</a>
+  </div>
+
+  <section id="projeto">
+    <h2>O projeto</h2>
+    <p class="lead">Um documentário curto sobre uma pergunta grande: dá para fazer na Terra a mesma energia que acende o Sol?</p>
+    <p>Somos estudantes do Instituto de Física da USP. Na disciplina Processos Criativos em Ciências, resolvemos contar a história de uma máquina que fica a poucos metros das nossas salas de aula: o
+      <button class="termo" data-cartao="c-tcabr" aria-expanded="false">TCABR</button>, o maior
+      <button class="termo" data-cartao="c-tokamak" aria-expanded="false">tokamak</button> da América Latina.
+      Para entender o que ela faz, precisamos de duas ideias: o que é um <button class="termo" data-cartao="c-plasma" aria-expanded="false">plasma</button> e o que é a
+      <button class="termo" data-cartao="c-fusao" aria-expanded="false">fusão nuclear</button>.</p>
+    <p class="dica">Dica: as palavras em amarelo abrem um quadro com uma explicação um pouco mais funda. Clique de novo para fechar.</p>
+
+    <div class="cartao" id="c-tcabr"><button class="fechar" aria-label="Fechar">×</button>
+      <h3>TCABR</h3>
+      <p>Sigla de Tokamak Chauffage Alfvén Brésilien. A máquina foi construída em Lausanne, na Suíça, e transferida para o IFUSP, onde opera desde 1999. É um aparelho de pesquisa: não gera eletricidade, serve para estudar como o plasma se comporta quando tentamos prendê-lo com campos magnéticos.</p>
+      <p>Antes dele, o IFUSP já tinha projetado e construído o TBR-1, cujos primeiros disparos foram em 1980. O TCABR hoje passa por uma modernização, com bobinas novas sendo instaladas dentro da câmara.</p>
+    </div>
+    <div class="cartao" id="c-tokamak"><button class="fechar" aria-label="Fechar">×</button>
+      <h3>Tokamak</h3>
+      <p>A palavra é uma sigla russa que quer dizer "câmara toroidal com bobinas magnéticas". Toroidal é a forma de uma rosquinha. Dentro dessa rosquinha oca, feita de aço e com vácuo por dentro, fica o plasma.</p>
+      <p>Em volta da câmara há bobinas de cobre. Corrente elétrica nelas cria um campo magnético, e é esse campo que segura o plasma longe das paredes: uma "garrafa" feita de campo magnético, não de vidro.</p>
+    </div>
+    <div class="cartao" id="c-plasma"><button class="fechar" aria-label="Fechar">×</button>
+      <h3>Plasma</h3>
+      <p>Um gás tão quente que os átomos se partem: os elétrons se soltam dos núcleos e o gás fica cheio de partículas com carga elétrica. Dizemos que o gás está <em>ionizado</em>. Isso pode acontecer um pouco ou muito, não é um "liga ou desliga": há plasmas pouco ionizados, como o de uma lâmpada fluorescente, e plasmas quase totalmente ionizados, como o interior do Sol.</p>
+      <p>Por ter cargas livres, o plasma conduz eletricidade e responde a campos magnéticos. É isso que permite prendê-lo num tokamak.</p>
+    </div>
+    <div class="cartao" id="c-fusao"><button class="fechar" aria-label="Fechar">×</button>
+      <h3>Fusão nuclear</h3>
+      <p>É quando dois núcleos leves se juntam e formam um núcleo maior, liberando energia. É o que acontece no centro do Sol. É o contrário da fissão, usada nas usinas nucleares de hoje, em que um núcleo pesado se quebra.</p>
+      <p>Para juntar dois núcleos é preciso vencer a repulsão elétrica entre eles, e para isso o gás precisa estar muito quente: num tokamak, mais quente que o centro do Sol.</p>
+    </div>
+  </section>
+
+  <section id="plasma">
+    <h2>O que é plasma, em três passos</h2>
+    <div class="grade">
+      <article><h3>1. Gelo, água, vapor</h3><p>Esquente gelo e ele vira água; esquente mais e vira vapor. Em cada passo as moléculas ganham energia e se soltam umas das outras.</p></article>
+      <article><h3>2. Esquente ainda mais</h3><p>Com muito mais calor, os próprios átomos do vapor se partem: elétrons se separam dos núcleos. Agora o gás tem cargas elétricas soltas. Isso é um plasma.</p></article>
+      <article><h3>3. Cargas obedecem a ímãs</h3><p>Partículas com carga fazem curvas quando atravessam um campo magnético. Com o campo certo, dá para fazer o plasma girar numa rosquinha sem tocar as paredes.</p></article>
+    </div>
+    <p style="margin-top:16px">Plasma não é raro: além do Sol e das estrelas, ele está no raio de uma tempestade, nas auroras, dentro das lâmpadas de néon e nas telas antigas de televisão. O que é difícil é fazer um plasma quente o bastante para a
+      <button class="termo" data-cartao="c-fusao2" aria-expanded="false">fusão</button> e mantê-lo parado por tempo suficiente, sem
+      <button class="termo" data-cartao="c-instab" aria-expanded="false">instabilidades</button>.</p>
+    <div class="cartao" id="c-fusao2"><button class="fechar" aria-label="Fechar">×</button>
+      <h3>Quente quanto?</h3>
+      <p>No Sol, a gravidade esmaga o plasma e ajuda os núcleos a se encontrarem. Na Terra não temos essa gravidade toda, então compensamos com temperatura: um plasma de fusão precisa chegar a cerca de dez vezes a temperatura do centro do Sol. Nenhum material aguenta encostar nisso. Por isso o campo magnético é o único "recipiente" possível.</p>
+    </div>
+    <div class="cartao" id="c-instab"><button class="fechar" aria-label="Fechar">×</button>
+      <h3>Instabilidades</h3>
+      <p>Um plasma preso por campo magnético se mexe, ondula e às vezes escapa em pequenas explosões na borda, que jogam calor e partículas contra a parede da câmara. Estudar e controlar essas instabilidades é uma das principais linhas de pesquisa do TCABR: bobinas novas, dentro da câmara, vão criar pequenos campos extras para acalmar a borda do plasma.</p>
+    </div>
+  </section>
+
+  <section id="nuclear">
+    <h2>Um pouco de física nuclear</h2>
+    <p>Todo átomo tem um
+      <button class="termo" data-cartao="c-nucleo" aria-expanded="false">núcleo</button> minúsculo no centro, feito de prótons e nêutrons, e elétrons em volta. A energia que vem do núcleo é milhões de vezes maior do que a energia das reações químicas, como queimar gasolina. Há dois jeitos de tirá-la:</p>
+    <div class="grade">
+      <article><h3>Fissão: quebrar</h3><p>Um núcleo pesado, como o de urânio, se parte em dois pedaços e libera energia. É o que as usinas nucleares de hoje fazem. Deixa restos radioativos de longa duração.</p></article>
+      <article><h3>Fusão: juntar</h3><p>Dois núcleos leves, como os de <button class="termo" data-cartao="c-deuterio" aria-expanded="false">hidrogênio pesado</button>, se juntam e formam hélio, liberando energia. É o que o Sol faz. O "resto" é hélio, um gás inerte.</p></article>
+    </div>
+    <div class="cartao" id="c-nucleo"><button class="fechar" aria-label="Fechar">×</button>
+      <h3>Núcleo atômico</h3>
+      <p>Se um átomo fosse do tamanho de um estádio de futebol, o núcleo seria uma bolinha de gude no meio do campo. Quase toda a massa está ali. Os prótons têm carga positiva e se repelem; o que os mantém juntos é a força nuclear forte, que só age a distâncias muito curtas. Fundir dois núcleos é fazê-los chegar perto o bastante para essa força vencer a repulsão.</p>
+    </div>
+    <div class="cartao" id="c-deuterio"><button class="fechar" aria-label="Fechar">×</button>
+      <h3>Hidrogênio pesado</h3>
+      <p>O hidrogênio comum tem um próton no núcleo. O deutério tem um próton e um nêutron: é o "hidrogênio pesado", e existe na água do mar, em pequena proporção, mas em quantidade enorme no planeta. É um dos combustíveis estudados para a fusão. Por isso se diz que o combustível da fusão é abundante.</p>
+    </div>
+    <p>Por que a fusão interessa tanto? Combustível abundante, produto final inerte e nenhuma emissão de gás carbônico. O desafio não é a física da reação, que já se entende bem: é a engenharia de manter um plasma mais quente que o Sol preso, estável, por tempo suficiente. Em 2025, tokamaks na China e na França mantiveram plasmas por mais de mil segundos. O
+      <button class="termo" data-cartao="c-iter" aria-expanded="false">ITER</button>, em construção, é a aposta internacional para mostrar ganho de energia em escala de reator.</p>
+    <div class="cartao" id="c-iter"><button class="fechar" aria-label="Fechar">×</button>
+      <h3>ITER</h3>
+      <p>Um tokamak gigante em construção no sul da França, por um consórcio de dezenas de países. O objetivo é demonstrar que a fusão pode produzir mais energia do que consome para aquecer o plasma. Ele não vai gerar eletricidade para a rede: é um experimento. Máquinas menores, como o TCABR, estudam os detalhes que o ITER vai precisar dominar, como o controle da borda do plasma.</p>
+    </div>
+  </section>
+
+  <section id="tcabr">
+    <h2>O TCABR, no IFUSP</h2>
+    <figure>
+      <img src="img/tcabr.jpg" alt="O tokamak TCABR: câmara de vácuo cercada por bobinas de cobre, com os tirantes de sustentação à frente">
+      <figcaption>O TCABR no laboratório do IFUSP, novembro de 2026. As bobinas de cobre (marrons) em volta da câmara de vácuo formam a "garrafa magnética" que prende o plasma.</figcaption>
+    </figure>
+    <p>O TCABR é uma máquina de pesquisa: faz pulsos curtos de plasma, muitos por dia, para estudar como prendê-lo melhor. A novidade da fase atual são as bobinas que estão sendo instaladas dentro da câmara, projetadas para controlar as instabilidades da borda do plasma. O documentário acompanha o laboratório nesse momento de modernização e conversa com quem trabalha lá.</p>
+  </section>
+
+  <section id="glossario">
+    <h2>Glossário rápido</h2>
+    <dl>
+      <dt>Plasma</dt><dd>Gás ionizado: átomos partidos em partículas com carga elétrica. Conduz corrente e responde a campos magnéticos.</dd>
+      <dt>Tokamak</dt><dd>Câmara em forma de rosquinha onde o plasma é preso por campos magnéticos. Sigla russa.</dd>
+      <dt>Fusão</dt><dd>Núcleos leves se juntam e liberam energia. É a fonte de energia das estrelas.</dd>
+      <dt>Fissão</dt><dd>Núcleos pesados se quebram e liberam energia. É o processo das usinas nucleares atuais.</dd>
+      <dt>Confinamento magnético</dt><dd>Usar campos magnéticos como "parede" para segurar o plasma sem que ele toque em nada.</dd>
+      <dt>Câmara de vácuo</dt><dd>O recipiente de aço, sem ar dentro, onde o plasma é criado.</dd>
+      <dt>Bobina</dt><dd>Enrolamento de cobre; corrente elétrica nela gera campo magnético.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p>Equipe 05A · Processos Criativos em Ciências · Instituto de Física da USP · Mostra PCC, 2 a 8 de dezembro de 2026. Fotos: equipe.</p>
+  <p>Esta página é o destino do QR code do banner (<a href="https://bit.ly/tcabr-doc">bit.ly/tcabr-doc</a>). Canal: <a href="https://www.youtube.com/@AdrianoPiresdeSadoPatrocinio" target="_blank" rel="noopener">youtube.com/@AdrianoPiresdeSadoPatrocinio</a>.</p>
+</footer>
+
+<script>
+  // ===== QUANDO O VÍDEO ESTIVER NO AR: cole o ID do YouTube aqui (ex.: "dQw4w9WgXcQ") e faça commit. =====
+  const VIDEO_ID = "";
+
+  if (VIDEO_ID) {
+    const v = document.getElementById("video");
+    v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VIDEO_ID + '" title="Documentário: A energia das estrelas" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    const capa = document.querySelector(".canal span");
+    if (capa) capa.textContent = "Documentário da equipe 05A · Processos Criativos em Ciências · IFUSP";
+  }
+
+  // termos destacados -> cartões
+  document.querySelectorAll(".termo").forEach(b => {
+    b.addEventListener("click", () => {
+      const c = document.getElementById(b.dataset.cartao);
+      const abrir = !c.classList.contains("aberto");
+      c.classList.toggle("aberto", abrir);
+      document.querySelectorAll('.termo[data-cartao="' + b.dataset.cartao + '"]').forEach(t => t.setAttribute("aria-expanded", abrir));
+      if (abrir) c.scrollIntoView({behavior: "smooth", block: "nearest"});
+    });
+  });
+  document.querySelectorAll(".cartao .fechar").forEach(x => {
+    x.addEventListener("click", () => {
+      const c = x.closest(".cartao"); c.classList.remove("aberto");
+      document.querySelectorAll('.termo[data-cartao="' + c.id + '"]').forEach(t => t.setAttribute("aria-expanded", "false"));
+    });
+  });
+</script>
 </body>
 </html>
